@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentic Build</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <h1>Agentic Build</h1>
+          <p class="tagline">Continuous build pipeline dashboard</p>
+        </div>
+      </div>
+      <div class="health" id="health">
+        <span class="dot" id="health-dot"></span>
+        <span id="health-text">checking…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel create-panel">
+        <h2>Trigger a build</h2>
+        <form id="build-form" autocomplete="off">
+          <label>
+            Pipeline name
+            <input id="name" name="name" placeholder="e.g. web-app" required />
+          </label>
+          <label>
+            Branch
+            <input id="branch" name="branch" placeholder="main" />
+          </label>
+          <button type="submit" id="submit-btn">Queue build</button>
+          <p class="hint">
+            Tip: include the word <code>fail</code> in the name to watch the
+            pipeline fail at the Test stage.
+          </p>
+        </form>
+
+        <div class="stats">
+          <div class="stat"><span id="stat-total">0</span><small>total</small></div>
+          <div class="stat"><span id="stat-running">0</span><small>running</small></div>
+          <div class="stat"><span id="stat-success">0</span><small>passed</small></div>
+          <div class="stat"><span id="stat-failed">0</span><small>failed</small></div>
+        </div>
+      </section>
+
+      <section class="panel builds-panel">
+        <div class="builds-head">
+          <h2>Pipelines</h2>
+          <span class="muted" id="last-updated"></span>
+        </div>
+        <ul id="builds" class="builds"></ul>
+        <p class="empty" id="empty-state">No pipelines yet — queue your first build.</p>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
